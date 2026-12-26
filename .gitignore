@@ -1,0 +1,16 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+*.log
+.env*
+.DS_Store
+
+# Datos reales y credenciales: nunca versionarlos.
+datos/*
+!datos/.gitkeep
+servidor/compilado/
+
+.vercel/
+
+.vercel

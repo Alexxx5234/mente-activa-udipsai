@@ -1,0 +1,467 @@
+.pagina-inicio,
+.pagina-progreso,
+.pagina-guia,
+.pagina-docente {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.5vh, 18px);
+  flex: 1;
+  min-height: 0;
+}
+.bienvenida {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(12px, 3vh, 30px) clamp(14px, 2.5vw, 30px);
+  background: var(--verde-claro);
+  border-radius: 20px;
+  border: 1px solid var(--borde);
+}
+.bienvenida h1 {
+  margin: 3px 0;
+}
+.bienvenida p {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.sobrelinea {
+  font-size: 0.67rem !important;
+  letter-spacing: 0.13em;
+  font-weight: 800;
+}
+.bienvenida-icono {
+  background: var(--papel);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  color: var(--verde);
+  transform: rotate(8deg);
+  flex-shrink: 0;
+}
+.barra-catalogo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.barra-catalogo h2 {
+  white-space: nowrap;
+}
+.barra-catalogo h2 span {
+  font-size: 0.78rem;
+  color: var(--muted);
+  border: 1px solid var(--borde);
+  border-radius: 99px;
+  padding: 3px 8px;
+}
+.catalogo-juegos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 14px;
+  min-height: 0;
+  flex: 1;
+  max-height: 480px;
+}
+.tarjeta-juego {
+  display: flex;
+  flex-direction: column;
+  background: var(--papel);
+  border: 1px solid var(--borde);
+  border-radius: 18px;
+  overflow: hidden;
+  min-height: 0;
+  box-shadow: 0 2px 7px #223d3510;
+}
+.portada-juego {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+  background: var(--tono);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.portada-juego > svg {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: 240px;
+  object-fit: contain;
+}
+.edad-juego {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #fff;
+  color: #29463a;
+  border-radius: 9px;
+  padding: 4px 9px;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+.texto-tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: clamp(9px, 1.5vw, 18px);
+}
+.texto-tarjeta small {
+  font-weight: 700;
+}
+.texto-tarjeta p {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.pie-tarjeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  border-top: 1px solid var(--borde);
+  padding-top: 9px;
+  margin-top: 3px;
+}
+.pie-tarjeta span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--verde);
+}
+:root[data-contraste='alto'] .pie-tarjeta span {
+  color: #fff;
+}
+.tono-melocoton {
+  --tono: #f5d6bc;
+}
+.tono-verde {
+  --tono: #cfe6cf;
+}
+.tono-amarillo {
+  --tono: #fae9ac;
+}
+.tono-azul {
+  --tono: #cde5f3;
+}
+.tono-rosa {
+  --tono: #f5d5e0;
+}
+.tono-lila {
+  --tono: #ded6f4;
+}
+.pagina-progreso header p,
+.cabecera-docente p {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.lista-resultados,
+.lista-perfiles-docente {
+  display: grid;
+  gap: 6px;
+  min-height: 0;
+}
+.fila-resultado,
+.fila-perfil {
+  background: var(--papel);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+  padding: 8px 12px;
+}
+.fila-resultado small,
+.perfil-nombre small {
+  display: block;
+}
+.fila-resultado > div {
+  flex: 1;
+}
+.fila-resultado > span {
+  font-weight: 800;
+  text-align: center;
+}
+.fila-resultado > span > small {
+  font-weight: 600;
+  font-size: 0.7rem;
+}
+.pagina-progreso label {
+  max-width: 400px;
+}
+.consejo {
+  border: 1px solid var(--borde);
+  background: var(--papel);
+  border-radius: 20px;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+}
+.consejo p {
+  max-width: 600px;
+  color: var(--muted);
+}
+.consejo > svg {
+  color: var(--verde);
+}
+.docente-login {
+  max-width: 480px;
+  width: 100%;
+  margin: auto;
+}
+.docente-login form {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 340px);
+}
+.cabecera-docente,
+.cabecera-lista {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+}
+.fila-perfil {
+  padding: 5px 9px;
+}
+.perfil-nombre {
+  text-align: left;
+  flex: 1;
+  display: block;
+  overflow: hidden;
+}
+.perfil-nombre small {
+  font-weight: 600;
+  text-decoration: none;
+}
+.form-perfil {
+  display: grid;
+  gap: 10px;
+}
+.datos-docente {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.datos-docente section {
+  border: 1px solid var(--borde);
+  background: var(--papel);
+  border-radius: 14px;
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+}
+.datos-docente form {
+  display: grid;
+  gap: 6px;
+}
+.barras-docente {
+  display: grid;
+  gap: 7px;
+  font-size: 0.78rem;
+}
+.barras-docente > div {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 22px;
+  align-items: center;
+  gap: 6px;
+}
+.barras-docente > div > div {
+  height: 10px;
+  background: var(--verde-claro);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.barras-docente i {
+  display: block;
+  height: 100%;
+  background: var(--verde);
+  border-radius: 10px;
+}
+@media (max-width: 680px) {
+  .bienvenida {
+    padding: 10px 13px;
+    border-radius: 15px;
+  }
+  .bienvenida h1 {
+    font-size: 1.5rem;
+  }
+  .bienvenida-icono {
+    width: 48px;
+    height: 48px;
+  }
+  .bienvenida-icono svg {
+    width: 24px;
+    height: 24px;
+  }
+  .barra-catalogo {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+  }
+  .barra-catalogo h2 {
+    font-size: 1.05rem;
+  }
+  .catalogo-juegos {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-auto-rows: minmax(0, 1fr);
+    max-height: none;
+    gap: 7px;
+  }
+  .tarjeta-juego {
+    flex-direction: row;
+    min-height: 78px;
+    border-radius: 13px;
+  }
+  .portada-juego {
+    flex: 0 0 32%;
+    max-width: 145px;
+  }
+  .portada-juego > svg {
+    max-height: 135px;
+  }
+  .edad-juego {
+    top: 4px;
+    left: 4px;
+    padding: 2px 5px;
+    font-size: 0.62rem;
+  }
+  .texto-tarjeta {
+    flex: 1;
+    justify-content: center;
+    padding: 7px 10px;
+    gap: 3px;
+  }
+  .texto-tarjeta h3 {
+    font-size: 1.03rem;
+  }
+  .texto-tarjeta p {
+    font-size: 0.75rem;
+    line-height: 1.2;
+  }
+  .texto-tarjeta > small {
+    font-size: 0.68rem;
+  }
+  .pie-tarjeta {
+    padding-top: 4px;
+    margin-top: 2px;
+  }
+  .pie-tarjeta small {
+    font-size: 0.65rem;
+  }
+  .datos-docente {
+    grid-template-columns: 1fr;
+  }
+  .fila-resultado {
+    padding: 6px 8px;
+    gap: 5px;
+    font-size: 0.82rem;
+  }
+  .fila-resultado > span > small {
+    font-size: 0.65rem;
+  }
+  .cabecera-docente h1 {
+    font-size: 1.4rem;
+  }
+}
+@media (max-height: 620px) {
+  .bienvenida {
+    padding: 8px 12px;
+  }
+  .bienvenida-icono {
+    display: none;
+  }
+  .bienvenida p:not(.sobrelinea) {
+    display: none;
+  }
+  .catalogo-juegos {
+    gap: 7px;
+  }
+  .texto-tarjeta {
+    padding: 7px 9px;
+  }
+  .texto-tarjeta p {
+    display: none;
+  }
+  .texto-tarjeta h3 {
+    font-size: 1.05rem;
+  }
+  .pie-tarjeta {
+    padding: 3px 0 0;
+  }
+  .pagina-inicio,
+  .pagina-progreso,
+  .pagina-docente {
+    gap: 6px;
+  }
+  .barra-catalogo {
+    gap: 4px;
+  }
+  .pagina-docente .datos-docente {
+    overflow: auto;
+  }
+}
+
+.acciones-docente {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.acciones-docente .boton {
+  font-size: 0.83rem;
+}
+@media (max-width: 550px) {
+  .cabecera-lista {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .acciones-docente {
+    justify-content: stretch;
+    flex: 1;
+  }
+  .acciones-docente .boton {
+    flex: 1;
+    padding: 6px;
+    font-size: 0.76rem;
+  }
+}
+
+/* Catálogo continuo: el contenedor principal ya permite desplazamiento vertical. */
+.pagina-inicio, .guia-docente { flex: 0 0 auto; min-height: auto; padding-bottom: 20px; }
+.catalogo-juegos { flex: none; max-height: none; grid-auto-rows: auto; align-items: stretch; gap: 16px; }
+.catalogo-juegos[data-texto-amplio='true'] { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.tarjeta-juego { min-height: 0; transition: box-shadow .18s, transform .18s; }
+.tarjeta-juego:hover { box-shadow: 0 7px 19px #223d3522; transform: translateY(-2px); }
+.portada-juego { flex: none; aspect-ratio: 8 / 5; }
+.portada-juego > svg { width: 100%; height: auto; max-height: none; }
+.texto-tarjeta { flex: 1; }
+.pie-tarjeta { margin-top: auto; }
+.guia-pasos { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.guia-paso { display: flex; align-items: flex-start; gap: 12px; border: 1px solid var(--borde); background: var(--papel); padding: 20px; border-radius: 16px; }
+.guia-paso h2 { font-size: 1.08rem; margin-bottom: 7px; }
+.guia-paso p { color: var(--muted); line-height: 1.55; }
+.guia-numero { display: grid; place-items: center; flex: 0 0 34px; height: 34px; border-radius: 50%; background: var(--verde-claro); color: var(--texto); font-weight: 800; }
+.guia-nota { padding: 14px 18px; border: 1px solid var(--borde); border-radius: 14px; background: var(--papel); }
+@media (max-width: 680px) {
+  .catalogo-juegos, .catalogo-juegos[data-texto-amplio='true'], .guia-pasos { grid-template-columns: 1fr; }
+  .catalogo-juegos { gap: 10px; }
+  .tarjeta-juego { min-height: 105px; }
+  .portada-juego { flex: 0 0 32%; max-width: 145px; align-self: stretch; aspect-ratio: auto; }
+  .portada-juego > svg { height: auto; max-height: none; }
+  .guia-paso { padding: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .tarjeta-juego { transition: none; } .tarjeta-juego:hover { transform: none; } }
+
+:root[data-movimiento='reducido'] .tarjeta-juego { transition: none; }
+:root[data-movimiento='reducido'] .tarjeta-juego:hover { transform: none; }

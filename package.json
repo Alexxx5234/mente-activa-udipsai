@@ -1,0 +1,47 @@
+{
+  "name": "mente-activa",
+  "private": true,
+  "version": "3.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "lint": "eslint .",
+    "formato": "prettier --write .",
+    "formato:comprobar": "prettier --check .",
+    "test": "vitest run && node --test pruebas-local/*.test.mjs",
+    "test:observar": "vitest",
+    "test:e2e": "playwright test",
+    "verificar": "npm run lint && npm test && npm run build",
+    "dev:interfaz": "vite --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@fontsource/nunito": "^5.2.0",
+    "exceljs": "^4.4.0",
+    "lucide-react": "^0.468.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.9.6"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "globals": "^16.5.0",
+    "prettier": "^3.6.2",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.48.0",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
+  }
+}
