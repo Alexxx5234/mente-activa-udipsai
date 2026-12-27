@@ -85,7 +85,7 @@ export function Progreso() {
         )}
       </div>
       <Paginador pagina={p} total={total} cambiar={setPagina} />
-      <small>Resultados de práctica, no una evaluación clínica.</small>
+      <small>Resultados de actividades educativas; no constituyen una evaluación clínica.</small>
     </section>
   );
 }

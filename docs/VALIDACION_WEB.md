@@ -1,7 +1,11 @@
-# Estado de validación de la adaptación web
+# Estado de validación de la versión web actualizada
 
-- Prueba Node de almacenamiento local: aprobada (alta y edición de perfil, ajustes, registro y deduplicación, rechazo de partidas incompletas, conservación al cambiar sesión simulada, respaldo JSON, restauración, acceso con contraseña fija original en dos navegadores simulados y rechazo de contraseñas incorrectas).
-- Comprobación de sintaxis TypeScript/TSX por transpilación y sintaxis de módulos JavaScript: aprobada. No equivale a comprobación de tipos completa.
-- Se reutilizó la implementación de reportes original de 8 y 6 hojas y se sustituyó únicamente la importación ExcelJS y el retorno Buffer de Node por el buffer web.
-- Pendiente: npm ci, comprobación completa de tipos, compilación Vite, ejecución en navegador y prueba real de descarga y apertura de Excel. El entorno de preparación no pudo resolver registry.npmjs.org. Se añadió prueba Playwright para descargas y persistencia.
-- No se ha publicado ni modificado ningún repositorio. No se incluyen datos de estudiantes, credenciales reales, servidor anterior ni bundle antiguo. La contraseña pública de demostración original está en el cliente; no usar para datos sensibles.
+- Comprobación TypeScript completa (tsc --noEmit): aprobada.
+- ESLint de src, pruebas-local y tests: aprobado.
+- Vitest: 58 pruebas aprobadas, incluyendo reglas, temas e instrucciones según nivel y modalidad.
+- Prueba Node de almacenamiento local: aprobada (acceso docente directo, alta y edición, ajustes, registro y deduplicación, persistencia, perfiles archivados, respaldo y restauración JSON).
+- Compilación Vite de producción: aprobada. Se mantiene la advertencia no bloqueante sobre el tamaño del módulo de reportes ExcelJS.
+- Playwright: 52 pruebas aprobadas en Chromium, con vista de escritorio y móvil. Se comprueba el catálogo, los nueve juegos y sus instrucciones, ajustes, acceso docente sin contraseña, persistencia y descargas de Excel individual/general y respaldo JSON.
+- Revisión visual de la carga ilustrada, guía, diálogo de instrucciones y nueve portadas nuevas: realizada en escritorio y móvil. Se comprobó que las nueve portadas WebP cargan individualmente en el catálogo y antes de iniciar los juegos.
+- Se conserva el almacenamiento local existente y la lógica de los juegos. La pantalla docente ya no exige contraseña y no ofrece autenticación; debe usarse únicamente con apodos no identificables y equipos de confianza.
+- No se ha publicado la aplicación ni modificado ningún repositorio remoto.

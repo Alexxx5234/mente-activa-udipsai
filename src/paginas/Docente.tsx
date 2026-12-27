@@ -1,28 +1,27 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Download,
   Plus,
   Archive,
-  LogOut,
-  Shield,
+  House,
   Undo2,
   Edit3,
 } from 'lucide-react';
 import { solicitar, descargar } from '../servicios/api';
 import type { Perfil, Resultado } from '../modelo/tipos';
 import { useAplicacion } from '../app/Contexto';
-import { FIGURAS, Figura } from '../recursos/Ilustracion';
+import { FIGURAS, Figura, NOMBRES_FIGURAS } from '../recursos/Ilustracion';
 import type { FiguraId } from '../recursos/Ilustracion';
 import { Modal } from '../compartido/Modal';
+import { PantallaCarga } from '../compartido/PantallaCarga';
 import { Paginador } from '../compartido/Paginador';
 import { useCapacidad } from '../compartido/useCapacidad';
 import { JUEGOS } from '../datos/catalogo';
 
 export function Docente() {
   const { recargar } = useAplicacion();
-  const [autorizado, setAutorizado] = useState(false),
-    [cargando, setCargando] = useState(true),
-    [clave, setClave] = useState(''),
+  const [cargando, setCargando] = useState(true),
     [error, setError] = useState(''),
     [aviso, setAviso] = useState('');
   const [perfiles, setPerfiles] = useState<Perfil[]>([]),
@@ -47,12 +46,9 @@ export function Docente() {
   }
   useEffect(() => {
     let vigente = true;
-    void solicitar<{ autorizado: boolean }>('/docente/estado')
-      .then(async (r) => {
-        if (vigente) {
-          setAutorizado(r.autorizado);
-          if (r.autorizado) setPerfiles(await solicitar('/docente/perfiles'));
-        }
+    void solicitar<Perfil[]>('/docente/perfiles')
+      .then((ps) => {
+        if (vigente) setPerfiles(ps);
       })
       .catch((e) => {
         if (vigente) setError(e.message);
@@ -86,46 +82,7 @@ export function Docente() {
     setSeleccion(perfil);
     setResultados(await solicitar('/resultados?perfil=' + perfil.id));
   }
-  if (cargando) return <div className="estado-vacio">Cargando…</div>;
-  if (!autorizado)
-    return (
-      <section className="estado-vacio docente-login">
-        <Shield size={54} />
-        <h1>Acceso docente</h1>
-        <p>Administra perfiles, informes y respaldos.</p>
-        <small>Acceso local, no es autenticación institucional. Usa apodos, no datos sensibles.</small>
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            void accion(async () => {
-              await solicitar('/docente/entrar', 'POST', { clave });
-              setAutorizado(true);
-              setClave('');
-              await cargar();
-            });
-          }}
-        >
-          <label>
-            Contraseña
-            <input
-              type="password"
-              autoComplete="current-password"
-              value={clave}
-              onChange={(e) => setClave(e.target.value)}
-              required
-            />
-          </label>
-          <button className="boton principal" disabled={ocupado}>
-            Ingresar
-          </button>
-        </form>
-        {error && (
-          <p className="error" role="alert">
-            {error}
-          </p>
-        )}
-      </section>
-    );
+  if (cargando) return <PantallaCarga mensaje="Cargando el panel docente…" />;
   return (
     <section className="pagina-docente">
       <header className="cabecera-docente">
@@ -133,18 +90,9 @@ export function Docente() {
           <h1>Panel docente</h1>
           <p>Perfiles e informes de este navegador</p>
         </div>
-        <button
-          className="boton secundario"
-          onClick={() =>
-            void accion(async () => {
-              await solicitar('/docente/salir', 'POST', {});
-              setAutorizado(false);
-              setSeleccion(null);
-            })
-          }
-        >
-          <LogOut /> Salir
-        </button>
+        <Link className="boton secundario" to="/">
+          <House /> Volver a los juegos
+        </Link>
       </header>
       <div className="segmentos">
         <button aria-pressed={tab === 'perfiles'} onClick={() => setTab('perfiles')}>
@@ -210,7 +158,7 @@ export function Docente() {
             <button className="boton principal" disabled={ocupado} onClick={() => void accion(() => descargar("/docente/respaldo"))}>
               <Download /> Descargar respaldo
             </button>
-            <button className="boton secundario" disabled={ocupado} onClick={() => void accion(() => descargar("/docente/respaldo-previo"))}>Descargar copia anterior a restauración</button>
+            <button className="boton secundario" disabled={ocupado} onClick={() => void accion(() => descargar("/docente/respaldo-previo"))}>Descargar copia anterior a la restauración</button>
             <label>
               Restaurar copia (JSON)
               <input
@@ -227,7 +175,7 @@ export function Docente() {
               <Undo2 /> Restaurar
             </button>
             <small>
-              Los datos se guardan en este navegador, no en un servidor. Descarga copias JSON periódicas y guárdalas en un lugar seguro. Los reportes Excel no son respaldos restaurables.
+              El panel docente tiene acceso directo. No ingreses información sensible ni identificable. Los datos se guardan en este navegador, no en un servidor. Descarga copias JSON periódicas y guárdalas en un lugar seguro. Los reportes Excel no son respaldos restaurables.
             </small>
           </section>
         </div>
@@ -281,7 +229,7 @@ export function Docente() {
               {FIGURAS.slice(0, 8).map((id) => (
                 <button
                   type="button"
-                  aria-label={'Avatar ' + id}
+                  aria-label={'Avatar: ' + NOMBRES_FIGURAS[id]}
                   aria-pressed={avatar === id}
                   key={id}
                   onClick={() => setAvatar(id)}

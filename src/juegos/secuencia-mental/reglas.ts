@@ -12,8 +12,8 @@ export const crearSecuencia: CrearRonda = (nivel, modo, azar = Math.random) => {
     observacionMs: numeros.length * 1600 + 1000,
     instruccion:
       modo === 'inverso'
-        ? 'Escribe los números desde el último hasta el primero.'
-        : 'Escribe los números en el mismo orden.',
+        ? 'Selecciona los números desde el último hasta el primero.'
+        : 'Selecciona los números en el mismo orden.',
     detalle: `${numeros.length} números · ${
       modo === 'inverso'
         ? 'orden inverso'

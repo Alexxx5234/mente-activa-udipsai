@@ -2,11 +2,6 @@ import { validarPerfil, validarResultado, normalizarAjustes } from './modelos.mj
 
 // Un único documento por navegador y origen; no se envía ningún dato a la red.
 export const CLAVE_DATOS = 'udipsai.mente-activa.v1.datos';
-// Clave de demostración original, compartida en todos los navegadores.
-// No constituye seguridad: cualquier persona puede inspeccionar el código cliente.
-const CLAVE_DOCENTE_DEMO = 'Docente123';
-const CLAVE_SESION = 'udipsai.mente-activa.v1.sesion-demo';
-const DURACION_SESION = 4 * 60 * 60 * 1000;
 const CLAVE_RECUPERACION = 'udipsai.mente-activa.v1.antes-restaurar';
 const error = (mensaje) => { throw new Error(mensaje); };
 function leer() {
@@ -21,13 +16,6 @@ function guardar(b) {
   try { localStorage.setItem(CLAVE_DATOS, JSON.stringify(b)); }
   catch { error('No se pudo guardar en este navegador. Descarga un respaldo y libera espacio; no borres los datos sin respaldo.'); }
 }
-function autorizado() {
-  const vence = Number(sessionStorage.getItem(CLAVE_SESION));
-  if (vence > Date.now()) return true;
-  sessionStorage.removeItem(CLAVE_SESION);
-  return false;
-}
-function requiereDocente() { if (!autorizado()) error('Inicia sesión como docente.'); }
 function validarRespaldo(b) {
   if (b?.version !== 1 || !Array.isArray(b.perfiles) || !Array.isArray(b.resultados)) error('Respaldo incompatible.');
   const perfiles = b.perfiles.map(p => {
@@ -47,21 +35,13 @@ function validarRespaldo(b) {
 export async function solicitarLocal(ruta, metodo='GET', datos) {
   const url = new URL(ruta,'https://local.invalid');
   const path = url.pathname;
-  if (path === '/docente/estado' && metodo === 'GET') return {autorizado:autorizado()};
-  if (path === '/docente/entrar' && metodo === 'POST') {
-    if (datos?.clave !== CLAVE_DOCENTE_DEMO) error('Contraseña incorrecta.');
-    sessionStorage.setItem(CLAVE_SESION,String(Date.now() + DURACION_SESION));
-    return {ok:true};
-  }
-  if (path.startsWith('/docente/')) requiereDocente();
-  if (path === '/docente/salir' && metodo === 'POST') { sessionStorage.removeItem(CLAVE_SESION); return {ok:true}; }
   const b = leer();
   const perfil = id => b.perfiles.find(p=>p.id === id);
   if (path === '/perfiles' && metodo === 'GET') return b.perfiles.filter(p=>p.activo);
   if (path === '/docente/perfiles' && metodo === 'GET') return b.perfiles;
   if (path === '/resultados' && metodo === 'GET') {
     const id = url.searchParams.get('perfil');
-    if (!perfil(id)?.activo && !autorizado()) error('Perfil no disponible.');
+    if (!perfil(id)) error('Perfil no disponible.');
     return b.resultados.filter(r=>r.perfil===id).sort((a,b)=>b.fecha.localeCompare(a.fecha));
   }
   if (path === '/resultados' && metodo === 'POST') {
@@ -98,7 +78,6 @@ export async function solicitarLocal(ruta, metodo='GET', datos) {
   error('Acción no encontrada.');
 }
 export async function prepararDescarga(ruta) {
-  requiereDocente();
   const b=leer();
   if (ruta==='/docente/respaldo') return {nombre:'Respaldo_Mente_Activa.json',tipo:'application/json',bytes:JSON.stringify({...b,fecha:new Date().toISOString()},null,2)};
   if (ruta==='/docente/respaldo-previo') {

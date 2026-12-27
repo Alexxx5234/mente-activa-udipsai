@@ -15,6 +15,7 @@ import {
 import { nivelesDeJuego } from '../datos/dificultad';
 import { rutaCatalogo } from '../datos/navegacionCatalogo';
 import { buscarJuego } from '../datos/catalogo';
+import { instruccionesDeJuego } from '../datos/instrucciones';
 import { temasDeJuego, NOMBRES_TEMAS } from '../datos/temas';
 import { DEFINICIONES } from '../juegos/registro';
 import { MotorRondas } from '../juegos/MotorRondas';
@@ -76,13 +77,7 @@ function Sesion({ juego }: { juego: FichaJuego }) {
   const perfilPartida = useRef<{ id: string; nombre: string } | null>(null);
   const niveles = nivelesDeJuego(juego, tema);
   const definicion = DEFINICIONES.find((d) => d.id === juego.id);
-  const instrucciones = juego.id === 'memorama' && tema === 'matematicas'
-    ? ['Toca una tarjeta para descubrir una operación o un resultado.', 'Busca la tarjeta que completa la pareja de operación y resultado.', 'Encuentra todas las parejas y pulsa el botón verde para ver el resultado.']
-    : juego.id === 'memorama' && modo === 'asociaciones'
-      ? ['Toca dos tarjetas para descubrir sus elementos.', 'Relaciona cada elemento con su nombre.', 'Encuentra todas las parejas y pulsa el botón verde para ver el resultado.']
-      : juego.id === 'secuencia-mental' && modo === 'inverso'
-        ? ['Observa los números y memoriza su orden.', 'Selecciónalos desde el último hasta el primero.', 'Pulsa el botón verde Comprobar.']
-        : juego.instrucciones;
+  const instrucciones = instruccionesDeJuego(juego, tema, modo, nivel);
   const instruccionesVoz = instrucciones.join(' ') + ' Elige el nivel y pulsa Empezar para jugar, o Practicar para ensayar.';
   useEffect(() => {
     document.title = juego.nombre + ' · Mente Activa';
@@ -264,7 +259,7 @@ function Sesion({ juego }: { juego: FichaJuego }) {
                 <Volume2 />
               </button>
               <button className="texto-enlace" onClick={() => abrir('instrucciones')}>
-                Cómo jugar
+                ¿Cómo jugar?
               </button>
             </div>
             <div className="selectores">
@@ -384,7 +379,7 @@ function Sesion({ juego }: { juego: FichaJuego }) {
               </div>
               <Trophy size={64} />
             </div>
-            <h2>¡{practica ? 'Práctica' : 'Nivel ' + nivel} completado!</h2>
+            <h2>¡{practica ? 'Práctica completada' : 'Nivel ' + nivel + ' completado'}!</h2>
             <p>
               ¡Excelente trabajo
               {perfilPartida.current ? ', ' + perfilPartida.current.nombre : ''}!
@@ -540,17 +535,19 @@ function Sesion({ juego }: { juego: FichaJuego }) {
       )}
       {modal === 'instrucciones' && (
         <Modal
-          titulo="Cómo jugar"
+          titulo="¿Cómo jugar?"
           alCerrar={() => {
             detenerVoz();
             setModal(null);
           }}
         >
-          <ol>
+          <p><strong>{juego.nombre}</strong> · Nivel {nivel}</p>
+          <ol className="instrucciones-lista">
             {instrucciones.map((p) => (
               <li key={p}>{p}</li>
             ))}
           </ol>
+          <p className="nota-instrucciones">Puedes practicar primero sin guardar resultados. No hay límite de tiempo para responder.</p>
           <button
             className="boton secundario"
             onClick={() => void escuchar(instruccionesVoz)}

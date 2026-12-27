@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Tema } from '../modelo/tipos';
 
@@ -869,7 +869,35 @@ function EscenaJuego({ juego }: { juego: string }): ReactNode {
   }
 }
 
+// Portadas artísticas locales, compartidas entre el catálogo y la preparación.
+const PORTADAS_DISPONIBLES = new Set([
+  'imagen-faltante', 'encuentra-animal', 'colores-formas',
+  'memorama', 'ordena-historia', 'codigo-secreto',
+  'secuencia-mental', 'detective-visual', 'rutas-memoria',
+]);
+
 export function PortadaJuego({ juego }: { juego: string }) {
+  const [imagenNoDisponible, setImagenNoDisponible] = useState<string | null>(null);
+
+  if (!PORTADAS_DISPONIBLES.has(juego) || imagenNoDisponible === juego) {
+    return <PortadaVectorial juego={juego} />;
+  }
+
+  return (
+    <img
+      className="imagen-portada"
+      src={import.meta.env.BASE_URL + 'portadas/' + juego + '.webp'}
+      alt=""
+      width={560}
+      height={315}
+      decoding="async"
+      onError={() => setImagenNoDisponible(juego)}
+    />
+  );
+}
+
+// Las ilustraciones originales sirven como alternativa si un archivo no está disponible.
+function PortadaVectorial({ juego }: { juego: string }) {
   const id = useId().replace(/:/g, '');
   const colores: Record<string, [string, string]> = {
     'imagen-faltante': ['#ffedc9', '#e8a887'],

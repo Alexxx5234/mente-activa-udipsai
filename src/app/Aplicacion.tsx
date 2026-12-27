@@ -22,6 +22,7 @@ import { PanelAjustes } from '../compartido/Preferencias';
 import { Figura } from '../recursos/Ilustracion';
 import type { FiguraId } from '../recursos/Ilustracion';
 import { useAccesibilidad } from '../compartido/useAccesibilidad';
+import { PantallaCarga } from '../compartido/PantallaCarga';
 import { Paginador } from '../compartido/Paginador';
 import { useCapacidad } from '../compartido/useCapacidad';
 
@@ -164,13 +165,13 @@ export function Aplicacion() {
       )}
       <main id="contenido" tabIndex={-1} className="contenido-app">
         {cargando ? (
-          <div className="estado-vacio">Cargando perfiles…</div>
+          <PantallaCarga />
         ) : (
           <Routes>
             <Route path="/" element={<Inicio />} />
             <Route path="/jugar/:id" element={<Jugar />} />
             <Route path="/progreso" element={<Progreso />} />
-            <Route path="/guia" element={<Guia />} />
+            <Route path="/guia" element={<Guia abrirAjustes={() => setModal('ajustes')} />} />
             <Route path="/docente" element={<Docente />} />
             <Route path="*" element={<Inicio />} />
           </Routes>

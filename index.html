@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/carga.css" />
     <meta name="theme-color" content="#285b49" />
     <meta
       name="description"
@@ -12,7 +13,25 @@
     <title>Mente Activa · Un espacio para jugar</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="carga-inicial">
+        <div class="pantalla-carga" role="status" aria-live="polite">
+          <div class="carga-bienvenida">
+            <div class="carga-ilustraciones" aria-hidden="true">
+              <span class="carga-amigo"><img src="/carga/zorro.svg" alt="" /></span>
+              <span class="carga-amigo"><img src="/carga/buho.svg" alt="" /></span>
+              <span class="carga-amigo"><img src="/carga/conejo.svg" alt="" /></span>
+              <img class="carga-estrella" src="/carga/estrella.svg" alt="" />
+              <img class="carga-sol" src="/carga/sol.svg" alt="" />
+            </div>
+            <p class="carga-titulo">¡Vamos a jugar!</p>
+            <p class="carga-texto">Preparando Mente Activa…</p>
+            <div class="carga-puntos" aria-hidden="true"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <noscript>Activa JavaScript para utilizar Mente Activa.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

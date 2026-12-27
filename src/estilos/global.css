@@ -567,3 +567,7 @@ input[type='range'] {
   transition: none !important;
   transform: none !important;
 }
+
+.instrucciones-lista { line-height: 1.5; padding-bottom: 6px; }
+.instrucciones-lista li::marker { color: var(--verde); font-weight: 800; }
+.nota-instrucciones { padding: 10px 12px; background: var(--verde-claro); border-radius: 10px; }

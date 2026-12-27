@@ -16,22 +16,24 @@ export function narrarRonda(r: Ronda, observando: boolean, turno: number): strin
       : r.instruccion;
   if (c.tipo === 'animal')
     return r.instruccion + ' Modelo: ' + NOMBRES_FIGURAS[c.animal] + '.';
-  if (c.tipo === 'formas')
+  if (c.tipo === 'formas') {
+    const forma = { circulo: 'círculo', cuadrado: 'cuadrado', triangulo: 'triángulo' }[c.modelo.forma];
     return (
       r.instruccion +
       ' ' +
       (c.criterio === 'forma'
-        ? c.modelo.forma
+        ? forma
         : c.criterio === 'color'
           ? c.modelo.color
-          : 'Modelo: ' + c.modelo.forma + ' ' + c.modelo.color) +
+          : 'Modelo: ' + forma + ' ' + c.modelo.color) +
       '.'
     );
+  }
   if (c.tipo === 'historia')
     return (
       (observando
         ? 'Recuerda la historia: ' + c.escenas.map((e) => e.texto).join('. ')
-        : r.instruccion) + '.'
+        : r.instruccion.replace(/\.$/, '')) + '.'
     );
   if (c.tipo === 'codigo')
     return observando

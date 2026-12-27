@@ -1,0 +1,66 @@
+/* Pantalla de carga: comparte las ilustraciones originales de los juegos. */
+body { margin: 0; }
+.pantalla-carga, .pantalla-carga * { box-sizing: border-box; }
+.carga-inicial {
+  min-height: 100vh;
+  margin: 0;
+  background: #f0f6f1;
+  color: #213e35;
+  font-family: Nunito, Arial, sans-serif;
+}
+.pantalla-carga {
+  min-height: min(72vh, 560px);
+  display: grid;
+  place-items: center;
+  padding: 24px 12px;
+  text-align: center;
+  width: 100%;
+}
+.carga-inicial .pantalla-carga { min-height: 100vh; }
+.carga-bienvenida {
+  width: min(100%, 460px);
+  padding: clamp(20px, 4vw, 35px);
+  border: 1px solid var(--borde, #cfded3);
+  border-radius: 28px;
+  background: var(--papel, #fffdf9);
+  box-shadow: 0 12px 35px #254c3b12;
+}
+.carga-ilustraciones {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2px, 1.5vw, 12px);
+  min-height: 138px;
+  margin-bottom: 12px;
+}
+.carga-ilustraciones .carga-amigo {
+  display: grid;
+  place-items: center;
+  width: min(28%, 110px);
+  aspect-ratio: 1;
+  border-radius: 32%;
+  animation: carga-flotar 2.2s ease-in-out infinite;
+}
+.carga-amigo img { width: 92%; max-width: 110px; height: auto; }
+.carga-amigo:nth-child(1) { background: #fce6cd; transform: rotate(-8deg); }
+.carga-amigo:nth-child(2) { background: #dbeed6; width: min(32%, 130px); animation-delay: .25s; }
+.carga-amigo:nth-child(3) { background: #e5e2fa; transform: rotate(8deg); animation-delay: .5s; }
+.carga-estrella { position: absolute; width: 34px; height: auto; top: -2px; right: 6%; }
+.carga-sol { position: absolute; width: 36px; height: auto; bottom: 0; left: 3%; }
+.carga-titulo { margin: 0; font-size: clamp(1.65rem, 4vw, 2.3rem); font-weight: 800; letter-spacing: -.04em; }
+.carga-texto { margin: 10px 0 0; color: var(--muted, #506b60); font-size: 1rem; }
+.carga-puntos { display: flex; gap: 7px; justify-content: center; margin-top: 20px; }
+.carga-puntos span {
+  width: 10px; height: 10px; background: var(--verde, #217b50); border-radius: 50%;
+  animation: carga-pulso 1.3s ease-in-out infinite;
+}
+.carga-puntos span:nth-child(2) { animation-delay: .2s; }
+.carga-puntos span:nth-child(3) { animation-delay: .4s; }
+@keyframes carga-flotar { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+@keyframes carga-pulso { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .carga-ilustraciones .carga-amigo, .carga-puntos span { animation: none; }
+}
+:root[data-movimiento='reducido'] .carga-ilustraciones .carga-amigo,
+:root[data-movimiento='reducido'] .carga-puntos span { animation: none; }

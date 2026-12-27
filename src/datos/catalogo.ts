@@ -11,8 +11,10 @@ const CATALOGO: Omit<FichaJuego, 'niveles'>[] = [
     descripcion: 'Observa los elementos. Descubre cuál se escondió.',
     instrucciones: [
       'Mira los elementos y recuérdalos.',
-      'Uno se esconde. Selecciona el elemento que falta.',
-      'Pulsa el botón verde Comprobar. Puedes volver a mirar si lo necesitas.',
+      'Cuando hayas memorizado los elementos, pulsa Ya lo recuerdo o espera a que termine el tiempo de observación.',
+      'Observa los elementos que quedaron. Identifica cuál desapareció y selecciónalo entre las opciones.',
+      'Pulsa Comprobar. Si no aciertas, selecciona otra opción. Usa Volver a mirar si necesitas recordar los elementos.',
+      'Cuando aciertes, pulsa Siguiente ronda; al completar la última, pulsa Ver resultado.',
     ],
   },
   {
@@ -23,9 +25,10 @@ const CATALOGO: Omit<FichaJuego, 'niveles'>[] = [
     color: 'verde',
     descripcion: 'Localiza el dibujo, vocal, número o símbolo del modelo.',
     instrucciones: [
-      'Mira el modelo.',
-      'Toca el que es igual.',
-      'Pulsa el botón verde Comprobar para revisar tu respuesta.',
+      'Mira el modelo que aparece en la parte superior.',
+      'Compara el modelo con todas las opciones del tablero. Busca exactamente el mismo dibujo, vocal, número o símbolo.',
+      'Toca una sola opción y pulsa Comprobar.',
+      'Si no aciertas, intenta con otra opción o pulsa Una pista. Cuando aciertes, pulsa Siguiente ronda o Ver resultado.',
     ],
   },
   {
@@ -36,9 +39,10 @@ const CATALOGO: Omit<FichaJuego, 'niveles'>[] = [
     color: 'amarillo',
     descripcion: 'Cada figura tiene su lugar. Encuentra las indicadas.',
     instrucciones: [
-      'Mira la figura del modelo.',
-      'Toca la figura que cumple la consigna.',
-      'En el último nivel, busca una forma y un color diferentes. Pulsa Comprobar.',
+      'Mira la figura del modelo y lee la consigna.',
+      'Busca una figura que cumpla la consigna del nivel: misma forma, mismo color, ambos o ninguno.',
+      'Selecciona una opción y pulsa Comprobar. Si no aciertas, cambia la respuesta o solicita Una pista.',
+      'Cuando aciertes, pulsa Siguiente ronda o Ver resultado.',
     ],
   },
   {
@@ -49,9 +53,11 @@ const CATALOGO: Omit<FichaJuego, 'niveles'>[] = [
     color: 'azul',
     descripcion: 'Da la vuelta a las tarjetas y reúne cada pareja.',
     instrucciones: [
-      'Toca dos tarjetas para descubrir sus elementos.',
-      'Si forman una pareja, quedan descubiertas.',
-      'Encuentra todas las parejas. Puedes pedir una pista.',
+      'Toca una tarjeta para descubrir su elemento.',
+      'Toca otra tarjeta y compara los dos elementos: deben ser iguales.',
+      'Si forman una pareja, quedan descubiertas. Si no, espera a que se oculten y recuerda su posición.',
+      'Si necesitas ayuda, pulsa Ver una pista para ver las tarjetas por unos segundos.',
+      'Repite hasta encontrar todas las parejas y pulsa Ver resultado.',
     ],
     modos: [
       {
@@ -75,8 +81,10 @@ const CATALOGO: Omit<FichaJuego, 'niveles'>[] = [
     descripcion: 'Una pequeña historia necesita recuperar su orden.',
     instrucciones: [
       'Observa la historia completa, de izquierda a derecha.',
-      'Las escenas se mezclarán. Tócalas en el orden que viste.',
-      'Puedes quitar la última escena antes de comprobar.',
+      'Recuerda qué sucede primero, después y al final. Pulsa Ya lo recuerdo o espera a que termine la observación.',
+      'Las escenas se mezclarán. Toca primero la escena inicial y luego las demás en el orden que viste.',
+      'Si te equivocas al seleccionar, pulsa Borrar último. Si necesitas recordar la historia, pulsa Volver a mirar.',
+      'Cuando hayas ordenado todas las escenas, pulsa Comprobar y continúa con Siguiente ronda o Ver resultado.',
     ],
   },
   {
@@ -88,8 +96,10 @@ const CATALOGO: Omit<FichaJuego, 'niveles'>[] = [
     descripcion: 'Cada elemento tiene una clave numérica. Descifra el mensaje.',
     instrucciones: [
       'Recuerda el número que corresponde a cada elemento.',
-      'Cuando la clave se oculte, mira los elementos del mensaje.',
-      'Selecciona sus números en orden y pulsa el botón verde Comprobar.',
+      'Pulsa Ya lo recuerdo o espera a que se oculte la tabla de claves.',
+      'Lee los elementos del mensaje de izquierda a derecha. Por ejemplo, si la estrella vale 1 y el sol vale 2, sol–estrella se escribe 2–1.',
+      'Pulsa los números correspondientes en ese mismo orden. Puedes repetir números si el elemento aparece varias veces.',
+      'Usa Borrar último para corregir un número o Volver a mirar para consultar la clave. Al completar el mensaje, pulsa Comprobar y continúa.',
     ],
   },
   {
@@ -101,8 +111,10 @@ const CATALOGO: Omit<FichaJuego, 'niveles'>[] = [
     descripcion: 'Recuerda los números y reconstruye la secuencia.',
     instrucciones: [
       'Observa los números y recuerda su posición.',
-      'Cuando se oculten, toca los números en el orden indicado.',
-      'Puedes borrar el último número antes de comprobar.',
+      'Pulsa Ya lo recuerdo o espera a que se oculten.',
+      'Pulsa los números del teclado del juego en el mismo orden en el que aparecieron, de primero a último.',
+      'Usa Borrar último para corregir la última selección o Volver a mirar si necesitas recordar los números.',
+      'Cuando completes todas las posiciones, pulsa Comprobar y continúa con Siguiente ronda o Ver resultado.',
     ],
     modos: [
       {
@@ -130,9 +142,11 @@ const CATALOGO: Omit<FichaJuego, 'niveles'>[] = [
     color: 'verde',
     descripcion: 'Algo cambió en el taller. Encuentra las diferencias.',
     instrucciones: [
-      'Observa los elementos y el lugar donde está cada uno.',
-      'Al ocultarse la escena, algunos elementos cambiarán.',
-      'Marca todos los lugares que cambiaron y comprueba.',
+      'Observa los elementos y recuerda el lugar de cada uno.',
+      'Pulsa Ya lo recuerdo o espera a que finalice la observación. Uno o varios elementos cambiarán.',
+      'Compara la nueva escena con la que recuerdas y toca únicamente las casillas donde cambió el elemento. La consigna indica cuántas debes encontrar.',
+      'Si marcas una casilla por error, vuelve a tocarla o pulsa Limpiar. Si necesitas ayuda, pulsa Volver a mirar.',
+      'Pulsa Comprobar y continúa con Siguiente ronda o Ver resultado al acertar.',
     ],
   },
   {
@@ -144,8 +158,10 @@ const CATALOGO: Omit<FichaJuego, 'niveles'>[] = [
     descripcion: 'Sigue las huellas y recuerda el camino completo.',
     instrucciones: [
       'Observa el recorrido: empieza en el 1 y sigue los números.',
-      'Cuando las huellas se oculten, toca las casillas en ese orden.',
-      'Puedes borrar el último paso antes de comprobar.',
+      'Recuerda la ubicación de cada paso. Pulsa Ya lo recuerdo o espera a que se oculten las huellas.',
+      'Toca primero la casilla donde estaba el 1, luego la del 2 y así sucesivamente hasta completar el recorrido.',
+      'Pulsa Borrar último para corregir un paso o Volver a mirar para repasar el camino.',
+      'Cuando completes todos los pasos, pulsa Comprobar y continúa con Siguiente ronda o Ver resultado.',
     ],
   },
 ];

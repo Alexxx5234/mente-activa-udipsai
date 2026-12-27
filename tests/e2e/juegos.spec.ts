@@ -96,8 +96,8 @@ test('estudiante recibe feedback y aplausos personalizados', async ({
     };
   });
   await page.goto('/#/docente');
-  await page.getByLabel('Contraseña', { exact: true }).fill('Docente123');
-  await page.getByRole('button', { name: 'Ingresar' }).click();
+  await expect(page.getByRole('heading', { name: 'Panel docente' })).toBeVisible();
+  await expect(page.locator('input[type=password]')).toHaveCount(0);
   await page.getByRole('button', { name: 'Nuevo perfil' }).click();
   await page.getByLabel('Apodo').fill(nombre);
   await page.getByRole('button', { name: 'Guardar perfil' }).click();
@@ -168,14 +168,14 @@ test('estudiante recibe feedback y aplausos personalizados', async ({
 });
 
 
-test('escuchar no abre un modal y Cómo jugar sí', async ({ page }) => {
+test('escuchar no abre un modal y ¿Cómo jugar? sí', async ({ page }) => {
   await page.goto('/#/jugar/imagen-faltante');
   await page.getByRole('button', { name: 'Escuchar instrucciones' }).click();
   await expect(page.locator('dialog[open]')).toHaveCount(0);
   await page.getByLabel('Tema', { exact: true }).selectOption('matematicas');
   await expect(page.locator('.instruccion-breve')).toContainText('elementos');
-  await page.getByRole('button', { name: 'Cómo jugar', exact: true }).click();
-  await expect(page.getByRole('dialog', { name: 'Cómo jugar' })).toBeVisible();
+  await page.getByRole('button', { name: '¿Cómo jugar?', exact: true }).click();
+  await expect(page.getByRole('dialog', { name: '¿Cómo jugar?' })).toBeVisible();
   await page.getByRole('button', { name: 'Cerrar', exact: true }).click();
   await page.getByRole('button', { name: 'Elegir nivel · 1', exact: true }).click();
   await expect(page.getByRole('dialog', { name: 'Elegir nivel' })).toBeVisible();
@@ -187,12 +187,15 @@ test('guía docente explica reportes y uso sin paginación', async ({ page }) =>
   await expect(page.locator('.guia-paso')).toHaveCount(8);
   await expect(page.getByText('Generar y descargar reportes Excel')).toBeVisible();
   await expect(page.locator('.pagina-guia .paginador')).toHaveCount(0);
+  await expect(page.locator('.guia-paso ul')).toHaveCount(8);
+  await page.getByRole('button', { name: 'Abrir ajustes' }).click();
+  await expect(page.getByRole('dialog', { name: 'Configuración' })).toBeVisible();
 });
 
 test('perfiles persisten tras recargar y se descargan Excel y JSON', async ({ page }) => {
   await page.goto('/#/docente');
-  await page.getByLabel('Contraseña', { exact: true }).fill('Docente123');
-  await page.getByRole('button', { name: 'Ingresar' }).click();
+  await expect(page.getByRole('heading', { name: 'Panel docente' })).toBeVisible();
+  await expect(page.locator('input[type=password]')).toHaveCount(0);
   await page.getByRole('button', { name: 'Nuevo perfil' }).click();
   await page.getByLabel('Apodo').fill('Estudiante ficticio');
   await page.getByRole('button', { name: 'Guardar perfil' }).click();
@@ -212,4 +215,31 @@ test('perfiles persisten tras recargar y se descargan Excel y JSON', async ({ pa
     page.getByRole('button', { name: 'Descargar respaldo', exact: true }).click(),
   ]);
   expect(respaldo.suggestedFilename()).toBe('Respaldo_Mente_Activa.json');
+});
+
+for (const juego of JUEGOS)
+  test(juego.nombre + ': instrucciones detalladas', async ({ page }) => {
+    await page.goto('/#/jugar/' + juego.id);
+    await page.getByRole('button', { name: '¿Cómo jugar?', exact: true }).click();
+    const dialogo = page.getByRole('dialog', { name: '¿Cómo jugar?' });
+    await expect(dialogo).toBeVisible();
+    expect(await dialogo.locator('ol li').count()).toBeGreaterThanOrEqual(4);
+  });
+
+test('las nueve portadas nuevas son distintas y cargan en el catálogo y al preparar el juego', async ({ page }) => {
+  await page.goto('/');
+  const portadas = page.locator('.tarjeta-juego .imagen-portada');
+  await expect(portadas).toHaveCount(JUEGOS.length);
+  await expect.poll(async () => portadas.evaluateAll(imagenes => imagenes.every(elemento => {
+    const imagen = elemento as HTMLImageElement;
+    return imagen.complete && imagen.naturalWidth === 560 && imagen.naturalHeight === 315;
+  }))).toBe(true);
+  const fuentes = await portadas.evaluateAll(imagenes => imagenes.map(elemento => (elemento as HTMLImageElement).src));
+  expect(new Set(fuentes).size).toBe(JUEGOS.length);
+  for (const juego of JUEGOS) {
+    await page.goto('/#/jugar/' + juego.id);
+    const imagen = page.locator('.presentacion-juego .imagen-portada');
+    await expect.poll(() => imagen.evaluate(elemento => new URL((elemento as HTMLImageElement).src).pathname)).toBe('/portadas/' + juego.id + '.webp');
+    await expect.poll(() => imagen.evaluate(elemento => (elemento as HTMLImageElement).naturalWidth)).toBe(560);
+  }
 });
